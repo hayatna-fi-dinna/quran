@@ -17,9 +17,11 @@
   <button class="ib" id="btnMenu" aria-label="الفهرس"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <button id="titleBtn" class="title" aria-label="الانتقال إلى صفحة"><b id="tSurah">الفاتحة</b><small id="tMeta"></small></button>
   <button class="chip" id="modeBtn" style="margin:0 2px;background:#fff2;color:#fff;border-color:#fff4">مصحف</button>
+  <button class="ib" id="btnWird" aria-label="الورد اليومي والأذكار"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3l4 4M21 3l-4 4"/></svg></button>
   <button class="ib" id="btnMark" aria-label="علامة"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   <button class="ib" id="btnSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 </header>
+<button id="wbar" hidden></button>
 <main id="view" tabindex="-1"><div class="loading">جارٍ التحميل…</div></main>
 <footer id="bar">
   <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير الآية</button><button id="reciterBtn" class="chip"></button></div>
@@ -58,8 +60,14 @@
     <p class="src"><b>تطبيق مجاني بلا إعلانات وغير تجاري.</b> النص والتفسير والترجمة تعمل بدون إنترنت (في نسخة الويب بعد الضغط على «تحميل المصحف للقراءة بدون إنترنت»، وفي تطبيق الأندرويد دائمًا). التلاوة تحتاج إنترنت.</p>
     <button class="btn" id="installBtn" hidden>تثبيت التطبيق على الشاشة الرئيسية</button>
     <p class="hint" id="iosHint" hidden>على الآيفون: من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+    <button class="btn" id="wirdBtn">الورد اليومي والأذكار ودعاء الختم</button>
     <p class="brand" style="margin-bottom:2px">القرآن الكريم كاملا بالتفسير الميسر ومترجم للإنجليزية يعمل بدون نت (ما عدا التلاوة)</p><p class="brand">حياتنا في ديننا</p>
   </div>
+</section>
+<section class="sheet" id="wird" hidden>
+  <div class="sh-h"><b>الورد والأذكار</b><button class="ib" data-close>✕</button></div>
+  <div class="tabs" id="wtabs"><button data-t="w" class="on">الورد</button><button data-t="m">الصباح</button><button data-t="e">المساء</button><button data-t="d">دعاء الختم</button></div>
+  <div class="body" id="wbody"></div>
 </section>
 <section class="sheet" id="tafsir" hidden>
   <div class="sh-h"><b id="tfTitle"></b><button class="ib" data-close>✕</button></div>
@@ -77,6 +85,7 @@
     <p><b>Tajweed colours:</b> alquran.cloud, edition quran-tajweed (free for non-commercial use with attribution, text not altered).</p>
     <p>Mushaf-page colours: the alquran.cloud tajweed marks are aligned onto the Tanzil text letter by letter; the text itself is never changed. In about 3% of ayahs a few marks could not be aligned and stay uncoloured.</p>
     <p><b>Recitations:</b> EveryAyah.com (Mohamed Siddiq Al-Minshawi, Mahmoud Khalil Al-Husary). Streamed from everyayah.com, not copied or re-hosted. The recordings remain the property of the reciters.</p>
+    <p><b>Adhkar and duas (new in v10.2):</b> Arabic texts of the hadiths are taken from the classical collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Sunan al-Tirmidhi, Sunan Ibn Majah). The classical texts are public domain. They were read from the openly licensed dataset "hadith-api" by fawazahmed0 (github.com/fawazahmed0/hadith-api, The Unlicense, public domain). Only hadiths from the two Sahih books, or graded Sahih by al-Albani in that dataset, are included, each with its source number. Quran verses in adhkar and duas are Tanzil text (CC BY 3.0), verbatim. Details: licenses/ADHKAR-SOURCES.txt</p>
     <p><b>Fonts:</b> Amiri Quran, Noto Naskh Arabic and Tajawal under the SIL Open Font License 1.1 (licenses/OFL-Amiri.txt).</p>
     <p>No translation can replace the Arabic text. Please report any mistake you find.</p>
   </div>

@@ -165,3 +165,26 @@ body.mushaf .nt{padding:8px}
 .tjc i{font-style:normal}
 
 .mp .ml.g{overflow-x:clip;overflow-y:visible}.ml.g .mw{line-height:1.8}
+/* v10.2 wird & adhkar */
+#wbar{display:block;width:100%;background:var(--gold);color:#1c2420;font-weight:700;padding:9px 12px;font-size:14px;position:sticky;top:48px;z-index:19;text-align:center}
+#wbar[hidden]{display:none}
+.sheet#wird{max-height:92vh;min-height:60vh}
+.wcard{background:var(--sel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0}
+.wcard.ok{border-color:var(--pri)}
+.wcard b{display:block;font-size:22px;color:var(--pri);margin:2px 0 4px}
+.wcard p{margin:6px 0;line-height:1.8}.wcard .late{color:#b3261e;font-size:14px}
+.wcard small{color:var(--mut)}
+[data-theme=dark] .wcard b{color:var(--selb)}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.wgoals{display:flex;flex-direction:column;gap:8px;margin:10px 0}.wgoals .chip{padding:12px;font-size:15px;text-align:start}
+.wstats{display:flex;gap:8px;margin:10px 0}.wstats>div{flex:1;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.wstats b{display:block;font-size:20px;color:var(--pri)}.wstats small{color:var(--mut);font-size:12px}
+.wh{margin:18px 0 0;color:var(--gold)}
+.dk{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--bg)}
+.dk.fin{opacity:.55}
+.dkh{font-weight:700;color:var(--gold);margin-bottom:6px}
+.dkt{font-family:"Amiri Quran","Naskh",serif;font-size:24px;line-height:2.1;text-align:justify}
+.dkf{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cnt{flex:1;padding:12px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:18px}
+.dks{display:block;color:var(--mut);font-size:12px;margin-top:6px;line-height:1.7}
+.prog[style*="block"]{margin:6px 0}

@@ -8,6 +8,9 @@ Free, ad-free, non-commercial Quran app (PWA) with the Tafsir al-Muyassar and th
 - Mushaf view (page by page, Amiri Quran font) and card view (ayah by ayah)
 - Tafsir al-Muyassar and English translation (work offline; recitation needs internet)
 - Tajweed colors (optional)
+- Daily wird planner (v10.2): pick a khatma goal, get today's portion, streak and progress saved on the device only; reminder notification where the browser supports it, calendar (.ics) reminder everywhere
+- Morning and evening adhkar with repetition counters, sahih only, each with its source
+- Khatm al-Quran dua section (Quranic and sahih duas only)
 - Recitation streamed from everyayah.com (Al-Minshawi, Al-Husary); no audio is stored here
 
 ## Sources and licenses
@@ -16,6 +19,7 @@ Free, ad-free, non-commercial Quran app (PWA) with the Tafsir al-Muyassar and th
 - Translation and tafsir (Muyassar, English Sahih International): Tanzil translations (non-commercial, with credit): https://tanzil.net/trans/
 - Tajweed marking data: alquran.cloud: https://alquran.cloud
 - Audio: https://www.everyayah.com
+- Adhkar and duas (v10.2): hadith texts from the classical collections (public domain), read from https://github.com/fawazahmed0/hadith-api (The Unlicense); only Bukhari/Muslim or Sahih (al-Albani) hadiths. See `licenses/ADHKAR-SOURCES.txt`.
 - Full license texts are in `licenses/` inside the app.
 
 This app must not be sold or placed behind payment or ads.

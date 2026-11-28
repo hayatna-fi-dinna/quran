@@ -324,11 +324,11 @@ $('btnMark').onclick=()=>{
   save();render();
 };
 /* sheets */
-const sheets=['drawer','settings','legend','tafsir','credits','rules'];
+const sheets=['drawer','settings','legend','tafsir','credits','rules','wird'];
 function open(id){sheets.forEach(x=>$(x).hidden=x!==id);$('scrim').hidden=false}
 function closeAll(){sheets.forEach(x=>$(x).hidden=true);$('scrim').hidden=true}
 $('scrim').onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-$('btnSet').onclick=()=>open('settings');$('creditsBtn').onclick=()=>open('credits');$('legendBtn').onclick=()=>open('legend');$('rulesBtn').onclick=()=>open('rules');$('rulesBtn2').onclick=()=>open('rules');
+$('btnSet').onclick=()=>open('settings');$('creditsBtn').onclick=()=>open('credits');$('wirdBtn').onclick=()=>openWird('w');$('legendBtn').onclick=()=>open('legend');$('rulesBtn').onclick=()=>open('rules');$('rulesBtn2').onclick=()=>open('rules');
 $('btnMenu').onclick=()=>{open('drawer');tab('s')};$('titleBtn').onclick=()=>{open('drawer');tab('s');$('pg').focus()};
 let curTab='s';
 function tab(t){
@@ -421,6 +421,237 @@ addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowLeft')go(page+1);else if(e.key==='ArrowRight')go(page-1);else if(e.key===' '){e.preventDefault();toggle()}
 });
+/* ===== v10.2: الورد اليومي والأذكار ودعاء الختم ===== */
+const WK='hfd-wird';
+const IS_APK=location.hostname==='appassets.local';
+const todayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return todayStr(d)};
+let W=null;try{W=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
+const wsave=()=>{try{localStorage.setItem(WK,JSON.stringify(W))}catch(e){}if(W)syncSW()};
+/* خطة الأيام: كل يوم له مدى صفحات */
+function planRanges(p){
+  const r=[];
+  if(p.mode==='juz'){for(let j=1;j<=30;j++){const s=META.juz[j][0],e=j<30?META.juz[j+1][0]-1:604;r.push([s,e])}return r}
+  if(p.mode==='ppd'){for(let s=1;s<=604;s+=p.ppd)r.push([s,Math.min(604,s+p.ppd-1)]);return r}
+  for(let k=1;k<=p.days;k++)r.push([Math.floor((k-1)*604/p.days)+1,Math.floor(k*604/p.days)]);
+  return r;
+}
+function wState(){
+  if(!W)return null;
+  const R=planRanges(W),t=todayStr(),idx=Math.max(0,dayDiff(W.start,t));
+  const last=R.length-1,di=Math.min(idx,last);
+  const through=W.through||0,doneToday=!!(W.done&&W.done[t]);
+  const finished=through>=604;
+  const target=R[di][1];
+  const from=Math.min(604,through+1);
+  const prevEnd=idx>0?R[Math.min(idx,last)-1][1]:0;
+  const lateBy=doneToday?0:Math.max(0,prevEnd-through);
+  const upTo=doneToday?R[Math.min(idx+1,last)][1]:(idx>last?604:target);
+  return {R,t,idx,di,days:R.length,through,doneToday,finished,from,to:Math.max(from,upTo),lateBy,over:idx>last&&!finished};
+}
+function streak(){
+  if(!W||!W.done)return 0;let n=0,d=todayStr();
+  if(!W.done[d])d=addDays(d,-1);
+  while(W.done[d]){n++;d=addDays(d,-1)}return n;
+}
+function juzOf(p){let j=1;for(let i=1;i<=30;i++)if(META.juz[i][0]<=p)j=i;return j}
+async function pgLabel(p){
+  const d=await getPage(p),a=d[0];return {sur:surahOf(a.s).a,n:a.n,juz:juzOf(p)}
+}
+async function portionText(from,to){
+  const [a,b]=await Promise.all([pgLabel(from),pgLabel(to)]);
+  const cnt=to-from+1;
+  return {cnt,a,b,line:`من صفحة ${ad(from)} (${a.sur}، آية ${ad(a.n)}) إلى صفحة ${ad(to)} (${b.sur}، آية ${ad(b.n)})`,
+    short:`ورد اليوم: ${ad(cnt)} ${cnt<=10?'صفحات':'صفحة'}، من صفحة ${ad(from)} إلى ${ad(to)}`}
+}
+/* واجهة */
+let wTab='w',AD=null;
+async function loadAD(){if(!AD)AD=await (await fetch('adhkar.json')).json();return AD}
+const wsh=$('wird');
+function openWird(t){wTab=t||wTab;open('wird');renderWird()}
+document.querySelectorAll('#wtabs button').forEach(b=>b.onclick=()=>{wTab=b.dataset.t;renderWird()});
+$('btnWird').onclick=()=>openWird('w');
+async function renderWird(){
+  document.querySelectorAll('#wtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));
+  const v=$('wbody');
+  if(wTab==='w')v.innerHTML=await wirdHTML();
+  else if(wTab==='m'||wTab==='e')v.innerHTML=await adhkarHTML(wTab);
+  else v.innerHTML=await duaHTML();
+  v.scrollTop=0;
+}
+const GOALS=[['30','ختمة في ٣٠ يومًا (جزء كل يوم)'],['15','ختمة في ١٥ يومًا'],['10','ختمة في ١٠ أيام'],['7','ختمة في أسبوع'],['60','ختمة في ٦٠ يومًا'],['c','عدد صفحات يومي أختاره']];
+async function wirdHTML(){
+  if(!W){
+    return `<p class="hint">اختر هدف ختمتك، ويحسب التطبيق وردك كل يوم، ويتابع تقدمك وأيام الاستمرار على جهازك فقط (بدون حساب وبدون إنترنت).</p>
+    <div class="wgoals">${GOALS.map(([k,t])=>`<button class="chip wg" data-g="${k}">${t}</button>`).join('')}</div>
+    <label class="row" id="wcust" hidden><span>عدد الصفحات يوميًا</span><input type="number" id="wppd" min="1" max="100" value="5" inputmode="numeric" style="width:80px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
+    <button class="btn" id="wstart" disabled>ابدأ الورد من اليوم</button>`;
+  }
+  const st=wState(),pt=await portionText(st.from,st.to),sk=streak();
+  const pct=Math.round(Math.min(604,st.through)/604*100);
+  let h='';
+  if(st.finished){
+    h+=`<div class="wcard ok"><b>🎉 ما شاء الله، أتممت الختمة</b><p>تقبل الله منك. اقرأ دعاء ختم القرآن، ثم ابدأ ختمة جديدة متى شئت.</p><button class="btn" data-w="dua">دعاء ختم القرآن</button><button class="btn alt" data-w="again">ابدأ ختمة جديدة</button></div>`;
+  }else{
+    h+=`<div class="wcard${st.doneToday?' ok':''}"><small>وردك اليوم · اليوم ${ad(Math.min(st.idx+1,st.days))} من ${ad(st.days)}</small>
+    ${st.doneToday?`<b>✓ أتممت ورد اليوم</b><p>أحسنت. وردك القادم ${pt.line}.</p>`:`<b>${ad(pt.cnt)} ${pt.cnt<=10?'صفحات':'صفحة'}</b><p>${pt.line}.</p>${st.lateBy>0?`<p class="late">منها ${ad(st.lateBy)} ${st.lateBy<=10?'صفحات':'صفحة'} متأخرة من الأيام السابقة.</p>`:''}`}
+    ${st.doneToday?'':`<button class="btn" data-w="read">ابدأ القراءة من صفحة ${ad(st.from)}</button><button class="btn alt" data-w="done">تمّ ورد اليوم ✓</button>`}
+    ${st.doneToday&&W.done[st.t]&&st.through<604?`<button class="btn alt" data-w="read">اقرأ زيادة</button>`:''}</div>`;
+  }
+  h+=`<div class="wstats"><div><b>${ad(sk)}</b><small>أيام متتالية</small></div><div><b>${ad(pct)}٪</b><small>من الختمة</small></div><div><b>${ad(W.khatmas||0)}</b><small>ختمات مكتملة</small></div></div>
+  <div class="prog" style="display:block"><i style="width:${pct}%"></i></div>
+  <p class="hint">تقدمك: ${ad(Math.min(604,st.through))} من ٦٠٤ صفحة.</p>
+  <h4 class="wh">تذكير بالورد</h4>${reminderHTML()}
+  <button class="btn alt" data-w="reset">تغيير الخطة أو البدء من جديد</button>`;
+  return h;
+}
+function reminderHTML(){
+  const r=W.rem||{on:false,time:'06:00'};
+  const sup=!IS_APK&&('Notification' in window);
+  let note='';
+  if(IS_APK)note='في تطبيق الأندرويد لا تعمل إشعارات الويب. افتح التطبيق وسيظهر لك ورد اليوم في أعلى الشاشة. للتذكير الدائم افتح نسخة الويب من متصفح كروم (hayatna-fi-dinna.github.io/quran) وثبّتها، أو أضف تذكير ورد التقويم من هناك.';
+  else if(!sup)note='متصفحك لا يدعم الإشعارات. استخدم «تذكير في التقويم» بالأسفل، وسيظهر لك ورد اليوم أيضًا في أعلى الشاشة عند فتح التطبيق.';
+  else if(Notification.permission==='denied')note='الإشعارات محظورة لهذا الموقع في المتصفح. فعّلها من إعدادات الموقع، أو استخدم «تذكير في التقويم».';
+  else note='الإشعار يصل في الوقت المحدد بشرط أن يكون التطبيق مفتوحًا (ولو في الخلفية) أو مثبّتًا على الشاشة الرئيسية في أندرويد/كروم. المتصفح لا يسمح بإشعار مضمون والتطبيق مغلق تمامًا، وعلى الآيفون لا تتوفر هذه الميزة بدون خادم. لتذكير مضمون على أي جهاز استخدم «تذكير في التقويم».';
+  return `<label class="row"><span>وقت التذكير</span><input type="time" id="wtime" value="${r.time}" style="font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
+  ${sup?`<label class="row"><span>إشعار على هذا الجهاز</span><input type="checkbox" id="won" ${r.on&&Notification.permission==='granted'?'checked':''}></label>`:''}
+  ${IS_APK?'':'<button class="btn alt" data-w="ics">تذكير في التقويم (ملف .ics)</button>'}
+  <p class="hint">${note}</p>`;
+}
+async function adhkarHTML(w){
+  const d=await loadAD(),t=todayStr();
+  let C={};try{C=JSON.parse(localStorage.getItem('hfd-adhkar')||'{}')}catch(e){}
+  if(C.d!==t)C={d:t};
+  const list=d.adhkar.filter(a=>a.w===w);
+  const done=list.filter(a=>(C[a.id]||0)>=a.c).length;
+  return `<p class="hint">${w==='m'?'وقتها من الفجر إلى ما بعد شروق الشمس، ويمتد إلى الضحى.':'وقتها من العصر إلى المغرب، ويمتد إلى ما بعد العشاء. وآخر القائمة أذكار النوم.'} اضغط على العداد عند كل مرة. صحيح فقط، مع مصدر كل ذكر.</p>
+  <div class="wstats"><div><b>${ad(done)} / ${ad(list.length)}</b><small>أذكار مكتملة اليوم</small></div></div>`+
+  list.map(a=>{const n=C[a.id]||0,fin=n>=a.c;
+    return `<div class="dk${fin?' fin':''}" data-id="${a.id}"><div class="dkh">${esc(a.h)}</div><div class="dkt" lang="ar">${esc(a.t).replace(/\n/g,'<br>')}</div>
+    <div class="dkf"><button class="cnt" data-add="${a.id}" aria-label="عد">${fin?'✓':ad(n)+' / '+ad(a.c)}</button><button class="chip" data-rst="${a.id}">إعادة</button></div>
+    <small class="dks">${esc(a.s)}${a.n?' · '+esc(a.n):''}</small></div>`}).join('')+
+  `<p class="hint">التفاصيل والمصادر في «المصادر والتراخيص».</p>`;
+}
+async function duaHTML(){
+  const d=await loadAD();
+  return `<div class="wcard"><b>دعاء ختم القرآن</b><p>لا نعرف دعاءً بلفظ مخصوص ثبت عن النبي ﷺ لختم القرآن، ولا نذكر نصًّا غير صحيح. الدعاء عند الختم مستحب، وهذه أدعية ثابتة من القرآن والسنة الصحيحة يدعو بها القارئ بما يشاء.</p></div>`+
+  d.duas.map(a=>`<div class="dk"><div class="dkh">${esc(a.h)}</div><div class="dkt" lang="ar">${esc(a.t)}</div><div class="dkf"><button class="chip" data-cp="${a.id}">نسخ</button></div><small class="dks">${esc(a.s)}${a.n?' · '+esc(a.n):''}</small></div>`).join('')+
+  `<p class="hint">يمكنك أيضًا الدعاء بما تحب بعد هذه الأدعية.</p>`;
+}
+$('wbody').onclick=async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('wg')){
+    document.querySelectorAll('.wg').forEach(x=>x.classList.toggle('on',x===t));
+    $('wcust').hidden=t.dataset.g!=='c';$('wstart').disabled=false;$('wstart').dataset.g=t.dataset.g;return}
+  if(t.id==='wstart'){
+    const g=t.dataset.g;const p={start:todayStr(),through:0,done:{},khatmas:0,rem:{on:false,time:'06:00'}};
+    if(g==='30')p.mode='juz';else if(g==='c'){p.mode='ppd';p.ppd=Math.max(1,Math.min(100,+$('wppd').value||5))}else{p.mode='days';p.days=+g}
+    let kp={};try{kp=JSON.parse(localStorage.getItem('hfd-wird-keep')||'{}')}catch(e){}
+    p.khatmas=kp.k||0;if(kp.rem)p.rem=kp.rem;
+    W=p;wsave();toast('بدأت خطتك، بالتوفيق');renderWird();renderBar();return}
+  const w=t.dataset.w;
+  if(w==='read'){const st=wState();closeAll();await go(st.from);return}
+  if(w==='done'){const st=wState();W.through=Math.max(W.through||0,st.to);W.done[st.t]=true;
+    if(W.through>=604){W.khatmas=(W.khatmas||0)+1}
+    wsave();toast('تقبل الله منك');renderWird();renderBar();return}
+  if(w==='dua'){wTab='d';renderWird();return}
+  if(w==='again'||w==='reset'){
+    if(w==='reset'&&t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='اضغط مرة أخرى لحذف الخطة والتقدم';return}
+    try{localStorage.setItem('hfd-wird-keep',JSON.stringify({k:w==='again'?(W.khatmas||0):0,rem:W.rem}))}catch(e){}
+    W=null;try{localStorage.removeItem(WK)}catch(e){}clearTimeout(wT);renderWird();renderBar();syncSW();return}
+  if(w==='ics'){dlICS();return}
+  if(t.dataset.add){
+    const d=await loadAD();let C={};try{C=JSON.parse(localStorage.getItem('hfd-adhkar')||'{}')}catch(e){}
+    const tt=todayStr();if(C.d!==tt)C={d:tt};
+    const a=d.adhkar.find(x=>x.id===t.dataset.add);C[a.id]=Math.min(a.c,(C[a.id]||0)+1);
+    try{localStorage.setItem('hfd-adhkar',JSON.stringify(C))}catch(e){}
+    const card=t.closest('.dk');if(C[a.id]>=a.c){card.classList.add('fin');t.textContent='✓';if(navigator.vibrate)navigator.vibrate(30)}else t.textContent=ad(C[a.id])+' / '+ad(a.c);
+    const done=d.adhkar.filter(x=>x.w===a.w&&(C[x.id]||0)>=x.c).length;
+    const sb=document.querySelector('#wbody .wstats b');if(sb)sb.textContent=ad(done)+' / '+ad(d.adhkar.filter(x=>x.w===a.w).length);return}
+  if(t.dataset.rst){
+    let C={};try{C=JSON.parse(localStorage.getItem('hfd-adhkar')||'{}')}catch(e){}
+    delete C[t.dataset.rst];try{localStorage.setItem('hfd-adhkar',JSON.stringify(C))}catch(e){}renderWird();return}
+  if(t.dataset.cp){
+    const d=await loadAD();const a=d.duas.find(x=>x.id===t.dataset.cp);
+    try{await navigator.clipboard.writeText(a.t+'\n'+a.s);toast('تم النسخ')}catch(err){toast('تعذر النسخ')}}
+};
+$('wbody').onchange=async e=>{
+  if(e.target.id==='wtime'){W.rem=W.rem||{on:false,time:'06:00'};W.rem.time=e.target.value||'06:00';wsave();armTimer()}
+  if(e.target.id==='won'){
+    W.rem=W.rem||{on:false,time:$('wtime').value||'06:00'};
+    if(e.target.checked){
+      let p=Notification.permission;if(p==='default')try{p=await Notification.requestPermission()}catch(err){}
+      if(p==='granted'){W.rem.on=true;W.lastNotified=todayStr();toast('تم تفعيل الإشعار');wsave();armTimer();regPeriodic()}
+      else{W.rem.on=false;e.target.checked=false;toast('لم يتم السماح بالإشعارات');renderWird()}
+    }else{W.rem.on=false;wsave();armTimer()}
+  }
+};
+/* شريط الورد أعلى الشاشة */
+function renderBar(){
+  const b=$('wbar');if(!b)return;
+  if(!W){b.hidden=true;return}
+  const st=wState();
+  if(st.finished||st.doneToday){b.hidden=true;return}
+  portionText(st.from,st.to).then(p=>{b.hidden=false;b.textContent='وردك اليوم: '+p.short.replace('ورد اليوم: ','')+' · اضغط للبدء'});
+}
+$('wbar').onclick=()=>openWird('w');
+/* الإشعارات */
+let wT=null;
+async function notifyNow(){
+  const st=wState();if(!st||st.finished||st.doneToday)return false;
+  if(!('Notification' in window)||Notification.permission!=='granted')return false;
+  const p=await portionText(st.from,st.to);
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    const o={body:p.line,icon:'icons/icon-192.png',tag:'wird-'+st.t,lang:'ar',dir:'rtl',data:{u:location.pathname}};
+    if(reg)await reg.showNotification('وردك اليوم من القرآن',o);else new Notification('وردك اليوم من القرآن',o);
+    W.lastNotified=st.t;wsave();return true;
+  }catch(e){return false}
+}
+function armTimer(){
+  clearTimeout(wT);
+  if(!W||!W.rem||!W.rem.on||IS_APK)return;
+  const [h,m]=W.rem.time.split(':').map(Number);const n=new Date();const at=new Date();at.setHours(h,m,0,0);
+  if(at<=n){ // فات الوقت: أرسل مرة واحدة اليوم إن لم يُرسل ولم يتم الورد
+    if(W.lastNotified!==todayStr())notifyNow();
+    at.setDate(at.getDate()+1)}
+  wT=setTimeout(()=>{notifyNow().then(armTimer)},Math.min(at-n,2147000000));
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){armTimer();renderBar()}});
+/* خدمة الخلفية (إن توفرت) */
+function syncSW(){
+  try{
+    if(!('caches' in window)||!W)return;
+    const days={};const st=wState();if(!st)return;
+    const R=st.R;let thr=W.through||0;
+    for(let i=0;i<14;i++){const d=addDays(todayStr(),i),ix=dayDiff(W.start,d);if(ix<0||ix>=R.length)continue;
+      const f=Math.min(604,(i===0?thr:R[Math.max(0,ix-1)][1])+1),t=R[ix][1];if(f<=t)days[d]=`${ad(t-f+1)} صفحة، من صفحة ${ad(f)} إلى ${ad(t)}`}
+    caches.open('hfd-wird-state').then(c=>c.put('wird.json',new Response(JSON.stringify({time:W.rem&&W.rem.on?W.rem.time:null,days,done:W.done||{}}))))
+  }catch(e){}
+}
+async function regPeriodic(){
+  try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.register('hfd-wird',{minInterval:6*3600*1000})}catch(e){}
+}
+/* تذكير التقويم */
+function dlICS(){
+  if(!W)return;const st=wState();const R=st.R;const time=(W.rem&&W.rem.time||'06:00').replace(':','')+'00';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hayatna Fi Dinna//Wird//AR','CALSCALE:GREGORIAN'];
+  const esc2=s=>s.replace(/[\\,;]/g,x=>'\\'+x);
+  const t0=todayStr();
+  for(let k=Math.max(0,st.idx);k<R.length;k++){
+    const d=addDays(W.start,k).replace(/-/g,'');
+    const [a,b]=R[k];
+    L.push('BEGIN:VEVENT','UID:wird-'+d+'-'+k+'@hayatna-fi-dinna','DTSTAMP:'+t0.replace(/-/g,'')+'T000000Z','DTSTART:'+d+'T'+time,'DURATION:PT15M',
+      'SUMMARY:'+esc2('وردك اليوم من القرآن: صفحات '+a+' إلى '+b),'DESCRIPTION:'+esc2('وردك اليوم: من صفحة '+a+' إلى صفحة '+b+' (حياتنا في ديننا)'),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc2('وردك اليوم من القرآن: صفحات '+a+' إلى '+b),'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  const blob=new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='wird.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  toast(IS_APK?'إن لم يبدأ التنزيل في التطبيق، افتح الموقع من المتصفح لتنزيل التذكير':'تم تجهيز ملف التذكير، افتحه ليضاف إلى تقويمك',4000);
+}
+
 /* init */
 (async()=>{
   META=await (await fetch('meta.json')).json();
@@ -428,6 +659,8 @@ addEventListener('keydown',e=>{
   $('legendBody').innerHTML=LEG.map(([c,ch,ar,en])=>`<div class="lg tj"><span class="s">${META.ex[c]||ch}</span><span><b>${ar}</b><small>${en}</small></span></div>`).join('');
   const m=location.hash.match(/#\/p\/(\d+)/);
   await go(m?+m[1]:S.page);
+  renderBar();armTimer();syncSW();
+  if(/[?&]wird=1/.test(location.search))openWird('w');
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 })();
