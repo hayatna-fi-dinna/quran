@@ -1,0 +1,15 @@
+Adhkar and duas data (adhkar.json), added in v10.2
+===================================================
+Hayatna Fi Dinna. Free, ad-free, non-commercial.
+
+Hadith texts
+- Classical Arabic texts of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Sunan al-Tirmidhi and Sunan Ibn Majah (authors died in the 3rd century AH; public domain).
+- Read from the dataset "hadith-api" by fawazahmed0: https://github.com/fawazahmed0/hadith-api (licence: The Unlicense, public domain dedication; text of the licence: https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE).
+- Inclusion rule: only hadiths in Sahih al-Bukhari or Sahih Muslim, or marked "Sahih" by al-Albani in that dataset's grade list. Each item shows the collection and hadith number. The dhikr wording is cut out of the hadith text, not re-typed. The text is unchanged except: (1) the narrator's note "أراه قال فيها" is removed from the evening/morning "أمسينا" dhikr; (2) the morning wording of that dhikr is made from the evening wording by the substitution the hadith itself describes ("وإذا أصبح قال ذلك أيضا: أصبحنا وأصبح الملك لله"): evening words -> morning words, "هذه الليلة" -> "هذا اليوم", "بعدها" -> "بعده".
+- Repetition counts follow the hadith where it gives one (100, 3). Where the hadith gives none, the count is 1, except: "أعوذ بكلمات الله التامات" (3) and the Mu'awwidhat before sleep (3), which are practice counts for those verses, and istighfar (70, "more than seventy times a day" in al-Bukhari 6307).
+
+Quran verses
+- Tanzil Quran text (Uthmani), CC BY 3.0, verbatim, from the app's own data (see TANZIL-NOTICES.txt).
+
+Khatm dua
+- No dua with a fixed wording is reported from the Prophet for finishing the Quran, so none is invented. The section lists Quranic duas and Sahih duas from al-Bukhari/Muslim/al-Tirmidhi, each with its source.
