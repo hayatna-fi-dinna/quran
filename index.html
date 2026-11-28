@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القرآن الكريم كاملا بالتفسير الميسر ومترجم للإنجليزية يعمل بدون نت (ما عدا التلاوة) | حياتنا في ديننا</title>
+<meta name="description" content="المصحف صفحة بصفحة بصوت المنشاوي والحصري، مع التفسير الميسر والترجمة الإنجليزية وألوان أحكام التجويد.">
+<meta name="theme-color" content="#0f5b46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button class="ib" id="btnMenu" aria-label="الفهرس"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button id="titleBtn" class="title" aria-label="الانتقال إلى صفحة"><b id="tSurah">الفاتحة</b><small id="tMeta"></small></button>
+  <button class="chip" id="modeBtn" style="margin:0 2px;background:#fff2;color:#fff;border-color:#fff4">مصحف</button>
+  <button class="ib" id="btnMark" aria-label="علامة"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  <button class="ib" id="btnSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</header>
+<main id="view" tabindex="-1"><div class="loading">جارٍ التحميل…</div></main>
+<footer id="bar">
+  <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير الآية</button><button id="reciterBtn" class="chip"></button></div>
+  <div class="ctl">
+    <button class="ib" id="pPrev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><i>السابقة</i></button>
+    <button class="ib sm" id="aPrev" aria-label="الآية السابقة"><svg viewBox="0 0 24 24"><path d="M19 5v14M17 12L7 5v14z" class="f"/></svg></button>
+    <button class="play" id="play" aria-label="تشغيل"><svg viewBox="0 0 24 24" id="icPlay"><path d="M8 5v14l11-7z" class="f"/></svg><svg viewBox="0 0 24 24" id="icPause" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" class="f"/></svg></button>
+    <button class="ib sm" id="aNext" aria-label="الآية التالية"><svg viewBox="0 0 24 24"><path d="M5 5v14M7 12l10-7v14z" class="f"/></svg></button>
+    <button class="ib" id="pNext" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><i>التالية</i></button>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet side" id="drawer" hidden>
+  <div class="sh-h"><b>الفهرس</b><button class="ib" data-close>✕</button></div>
+  <div class="tabs" id="tabs"><button data-t="s" class="on">السور</button><button data-t="j">الأجزاء</button><button data-t="b">العلامات</button></div>
+  <div class="go"><input id="q" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off"><input id="pg" type="number" min="1" max="604" inputmode="numeric" placeholder="صفحة"><button id="goBtn" class="chip on">اذهب</button></div>
+  <div id="list" class="list"></div>
+</aside>
+<section class="sheet" id="settings" hidden>
+  <div class="sh-h"><b>الإعدادات</b><button class="ib" data-close>✕</button></div>
+  <div class="body">
+    <label class="row"><span>القارئ</span><select id="sReciter"></select></label>
+    <label class="row"><span>ألوان أحكام التجويد</span><input type="checkbox" id="sTj"></label>
+    <label class="row"><span>الترجمة الإنجليزية</span><input type="checkbox" id="sEn"></label>
+    <label class="row"><span>التفسير الميسر</span><input type="checkbox" id="sTf"></label>
+    <label class="row"><span>تكرار الآية</span><input type="checkbox" id="sRep"></label>
+    <label class="row"><span>حجم خط المصحف</span><input type="range" id="sSize" min="22" max="44" step="1"></label>
+    <label class="row"><span>المظهر</span><select id="sTheme"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label>
+    <label class="row"><span>تجميع التفسير</span><select id="sTg"><option value="1">آية واحدة</option><option value="3">٣ آيات معًا</option><option value="5">٥ آيات معًا</option><option value="0">الصفحة كلها</option></select></label>
+    <button class="btn" id="rulesBtn">أحكام التجويد وعلامات الوقف</button>
+    <button class="btn" id="legendBtn">دليل ألوان التجويد</button>
+    <button class="btn" id="offBtn">تحميل المصحف للقراءة بدون إنترنت</button>
+    <div class="prog" id="prog" hidden><i id="progBar"></i></div>
+    <button class="btn" id="creditsBtn">المصادر والتراخيص</button>
+    <p class="src"><b>تطبيق مجاني بلا إعلانات وغير تجاري.</b> النص والتفسير والترجمة تعمل بدون إنترنت (في نسخة الويب بعد الضغط على «تحميل المصحف للقراءة بدون إنترنت»، وفي تطبيق الأندرويد دائمًا). التلاوة تحتاج إنترنت.</p>
+    <button class="btn" id="installBtn" hidden>تثبيت التطبيق على الشاشة الرئيسية</button>
+    <p class="hint" id="iosHint" hidden>على الآيفون: من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+    <p class="brand" style="margin-bottom:2px">القرآن الكريم كاملا بالتفسير الميسر ومترجم للإنجليزية يعمل بدون نت (ما عدا التلاوة)</p><p class="brand">حياتنا في ديننا</p>
+  </div>
+</section>
+<section class="sheet" id="tafsir" hidden>
+  <div class="sh-h"><b id="tfTitle"></b><button class="ib" data-close>✕</button></div>
+  <div class="body" id="tfBody"></div>
+</section>
+<section class="sheet" id="credits" hidden>
+  <div class="sh-h"><b>المصادر والتراخيص</b><button class="ib" data-close>✕</button></div>
+  <div class="body" dir="ltr" style="text-align:left;font-size:14px;line-height:1.7">
+    <p><b>Free, ad-free, non-commercial.</b> This app is offered free of charge by "حياتنا في ديننا". It is not for sale and has no ads.</p>
+    <p><b>Quran text and page layout:</b> Tanzil Project (tanzil.net), Uthmani text, shown verbatim (CC BY 3.0, licence text in licenses/TANZIL-NOTICES.txt). The page numbers come from Tanzil's metadata. Tanzil has no line data, so the app places the words on lines itself and the line breaks are not the same as the printed mushaf. A few pages can also differ from the printed Madinah mushaf by one or two ayahs at the page edges.</p>
+    <p><b>Mushaf font:</b> Amiri Quran by Khaled Hosny, SIL Open Font License 1.1 (licenses/OFL-Amiri.txt).</p>
+    <p><b>Card text (Uthmani):</b> Tanzil Quran Text, copyright Tanzil Project, tanzil.net, Creative Commons Attribution 3.0, verbatim. Tanzil puts the bismillah before the first ayah of each surah; the app hides that prefix on screen and shows it as a banner. Notices: licenses/TANZIL-NOTICES.txt</p>
+    <p><b>English translation:</b> Saheeh International, from tanzil.net/trans/en.sahih. Non-commercial use, credit to the translator, link to Tanzil.</p>
+    <p><b>Tafsir al-Muyassar:</b> King Fahd Glorious Quran Printing Complex, via tanzil.net/trans/ar.muyassar.</p>
+    <p><b>Tajweed colours:</b> alquran.cloud, edition quran-tajweed (free for non-commercial use with attribution, text not altered).</p>
+    <p>Mushaf-page colours: the alquran.cloud tajweed marks are aligned onto the Tanzil text letter by letter; the text itself is never changed. In about 3% of ayahs a few marks could not be aligned and stay uncoloured.</p>
+    <p><b>Recitations:</b> EveryAyah.com (Mohamed Siddiq Al-Minshawi, Mahmoud Khalil Al-Husary). Streamed from everyayah.com, not copied or re-hosted. The recordings remain the property of the reciters.</p>
+    <p><b>Fonts:</b> Amiri Quran, Noto Naskh Arabic and Tajawal under the SIL Open Font License 1.1 (licenses/OFL-Amiri.txt).</p>
+    <p>No translation can replace the Arabic text. Please report any mistake you find.</p>
+  </div>
+</section>
+<section class="sheet" id="legend" hidden>
+  <div class="sh-h"><b>دليل ألوان التجويد</b><button class="ib" data-close>✕</button></div>
+  <div class="body"><button class="btn" id="rulesBtn2">شرح أحكام التجويد وعلامات الوقف</button><div id="legendBody"></div></div>
+</section>
+<section class="sheet" id="rules" hidden>
+  <div class="sh-h"><b>أحكام التجويد وعلامات الوقف</b><button class="ib" data-close>✕</button></div>
+  <div class="body" id="rulesBody"></div>
+</section>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
