@@ -1,7 +1,14 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const RECITERS={mins:{n:'محمد صديق المنشاوي',d:'Minshawy_Murattal_128kbps'},hus:{n:'محمود خليل الحصري',d:'Husary_128kbps'}};
+const RECITERS={mins:{n:'محمد صديق المنشاوي',d:'Minshawy_Murattal_128kbps'},hus:{n:'محمود خليل الحصري',d:'Husary_128kbps'},
+ afs:{n:'مشاري راشد العفاسي',d:'Alafasy_128kbps'},bas:{n:'عبد الباسط عبد الصمد',d:'Abdul_Basit_Murattal_192kbps'},
+ sud:{n:'عبد الرحمن السديس',d:'Abdurrahmaan_As-Sudais_192kbps'},shu:{n:'سعود الشريم',d:'Saood_ash-Shuraym_128kbps'},
+ shr:{n:'أبو بكر الشاطري',d:'Abu_Bakr_Ash-Shaatree_128kbps'},hud:{n:'علي الحذيفي',d:'Hudhaify_128kbps'},
+ qat:{n:'ناصر القطامي',d:'Nasser_Alqatami_128kbps'},ayy:{n:'محمد أيوب',d:'Muhammad_Ayyoub_128kbps'},
+ gam:{n:'سعد الغامدي',d:'Ghamadi_40kbps'},minm:{n:'المنشاوي (مجوَّد)',d:'Minshawy_Mujawwad_192kbps'}};
+if(!RECITERS[JSON.parse(localStorage.getItem('hfd-quran')||'{}').rec||'mins'])try{const o=JSON.parse(localStorage.getItem('hfd-quran'));o.rec='mins';localStorage.setItem('hfd-quran',JSON.stringify(o))}catch(e){}
+const APPURL='https://hayatna-fi-dinna.github.io/quran/';
 /* v9: تجويد على صفحة المصحف */
 const RULES=[
 ['النون الساكنة والتنوين',[
@@ -211,7 +218,7 @@ function tfGroup(g){return g.map(x=>`<span class="gn">${ad(x.n)}</span>${esc(x.f
 async function render(){
   document.body.classList.toggle('mushaf',S.mode==='mushaf');
   $('modeBtn').textContent=S.mode==='mushaf'?'بطاقات':'مصحف';
-  $('tfBtn').hidden=S.mode!=='mushaf';
+  $('tfBtn').hidden=S.mode!=='mushaf';$('shBtn').hidden=false;
   if(S.mode==='mushaf'){try{await document.fonts.load('100px HafsQ')}catch(e){}return renderM()}
   const v=$('view');let h='';
   for(const a of cur){
@@ -317,14 +324,17 @@ document.addEventListener('touchend',e=>{
 $('play').onclick=toggle;
 $('aNext').onclick=()=>step(1);$('aPrev').onclick=()=>step(-1);
 $('pNext').onclick=()=>go(page+1);$('pPrev').onclick=()=>go(page-1);
-$('reciterBtn').onclick=()=>{S.rec=S.rec==='mins'?'hus':'mins';save();applyPrefs();$('sReciter').value=S.rec;toast('القارئ: '+RECITERS[S.rec].n);if(playing&&sel)playAyah(sel.s,sel.n,false)};
+function setRec(k){S.rec=k;save();applyPrefs();$('sReciter').value=k;toast('القارئ: '+RECITERS[k].n);if(playing&&sel)playAyah(sel.s,sel.n,false)}
+function recList(){$('recBody').innerHTML=Object.entries(RECITERS).map(([k,v])=>`<button class="rc${k===S.rec?' on':''}" data-k="${k}"><span>${v.n}</span><i>${k===S.rec?'✓':''}</i></button>`).join('')}
+$('reciterBtn').onclick=()=>{recList();open('reciters')};
+$('recBody').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;setRec(b.dataset.k);closeAll()};
 $('btnMark').onclick=()=>{
   const a=sel||cur[0],k=a.s+':'+a.n,i=S.marks.indexOf(k);
   if(i>=0){S.marks.splice(i,1);toast('أُزيلت العلامة')}else{S.marks.push(k);toast('تمت إضافة علامة عند '+surahOf(a.s).a+' آية '+ad(a.n))}
   save();render();
 };
 /* sheets */
-const sheets=['drawer','settings','legend','tafsir','credits','rules','wird'];
+const sheets=['share','reciters','drawer','settings','legend','tafsir','credits','rules','wird'];
 function open(id){sheets.forEach(x=>$(x).hidden=x!==id);$('scrim').hidden=false}
 function closeAll(){sheets.forEach(x=>$(x).hidden=true);$('scrim').hidden=true}
 $('scrim').onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
@@ -374,6 +384,44 @@ function showTf(){
 }
 $('tfBtn').onclick=showTf;
 $('tfBody').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;S.tg=+b.dataset.tg;save();$('sTg').value=S.tg;showTf();render()};
+
+/* share ayah */
+function ayahText(a){return a.u.replace(/^(\S+ ){4}/,(m)=>a.n===1&&a.s!==1&&a.s!==9?'':m)}
+function shareMsg(a){return `﴿ ${ayahText(a)} ﴾\n[${surahOf(a.s).a}: ${ad(a.n)}]\n\n${APPURL}`}
+async function shareImage(a){
+  try{await document.fonts.load('40px "Amiri Quran"');await document.fonts.load('700 30px Tajawal')}catch(e){}
+  const W=1080,pad=110,maxw=W-2*pad,fs=60,lh=120;
+  const c=document.createElement('canvas'),x=c.getContext('2d');
+  const txt=ayahText(a)+' \uFD3F'+ad(a.n)+'\uFD3E';
+  x.font=fs+'px "Amiri Quran"';x.direction='rtl';
+  const words=txt.split(' '),lines=[];let ln='';
+  for(const w of words){const t=ln?ln+' '+w:w;if(x.measureText(t).width>maxw&&ln){lines.push(ln);ln=w}else ln=t}
+  if(ln)lines.push(ln);
+  const H=Math.max(1080,330+lines.length*lh+230);c.width=W;c.height=H;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b4535');g.addColorStop(1,'#0f5b46');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#d9b24c';x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#d9b24c';x.font='56px "Amiri Quran"';x.fillText('سورة '+surahOf(a.s).a,W/2,170);
+  x.fillStyle='#fffdf7';x.font=fs+'px "Amiri Quran"';
+  const top=330+(H-330-230-lines.length*lh)/2;
+  lines.forEach((l,i)=>x.fillText(l,W/2,top+i*lh));
+  x.fillStyle='#d9b24c';x.font='700 32px Tajawal';x.fillText('حياتنا في ديننا',W/2,H-130);
+  x.fillStyle='#ffffffb0';x.font='26px Tajawal';x.fillText('المصحف مجانًا بدون إعلانات · hayatna-fi-dinna.github.io/quran',W/2,H-85);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const f=new File([blob],`quran-${a.s}-${a.n}.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:`${surahOf(a.s).a}: ${ad(a.n)}`});return}catch(e){if(e.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  toast('تم حفظ الصورة');
+}
+async function shareTextAyah(a){
+  const t=shareMsg(a);
+  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);toast('تم نسخ الآية')}catch(e){toast('تعذر المشاركة على هذا الجهاز')}
+}
+const curAyah=()=>sel&&AY.get(sel.s+':'+sel.n)||cur[0];
+$('shBtn').onclick=()=>{const x=curAyah();$('shTitle').textContent=`${surahOf(x.s).a} · آية ${ad(x.n)}`;open('share')};
+$('shTxt').onclick=()=>shareTextAyah(curAyah());
+$('shImg').onclick=()=>shareImage(curAyah());
 /* settings */
 $('sReciter').innerHTML=Object.entries(RECITERS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 function bind(id,key,type){const e=$(id);
@@ -659,6 +707,7 @@ function dlICS(){
   $('legendBody').innerHTML=LEG.map(([c,ch,ar,en])=>`<div class="lg tj"><span class="s">${META.ex[c]||ch}</span><span><b>${ar}</b><small>${en}</small></span></div>`).join('');
   const m=location.hash.match(/#\/p\/(\d+)/);
   await go(m?+m[1]:S.page);
+  if(!m&&S.last&&cur.some(x=>x.s===S.last.s&&x.n===S.last.n)){select(S.last.s,S.last.n,false);toast('تابع من حيث توقفت: '+surahOf(S.last.s).a+' آية '+ad(S.last.n),2600)}
   renderBar();armTimer();syncSW();
   if(/[?&]wird=1/.test(location.search))openWird('w');
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

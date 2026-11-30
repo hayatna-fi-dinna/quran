@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>القرآن الكريم كاملا بالتفسير الميسر ومترجم للإنجليزية يعمل بدون نت (ما عدا التلاوة) | حياتنا في ديننا</title>
-<meta name="description" content="المصحف صفحة بصفحة بصوت المنشاوي والحصري، مع التفسير الميسر والترجمة الإنجليزية وألوان أحكام التجويد.">
+<meta name="description" content="المصحف صفحة بصفحة بصوت المنشاوي والحصري والعفاسي وغيرهم، مع التفسير الميسر والترجمة الإنجليزية وألوان أحكام التجويد.">
 <meta name="theme-color" content="#0f5b46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,7 +24,7 @@
 <button id="wbar" hidden></button>
 <main id="view" tabindex="-1"><div class="loading">جارٍ التحميل…</div></main>
 <footer id="bar">
-  <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير الآية</button><button id="reciterBtn" class="chip"></button></div>
+  <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير</button><button id="shBtn" class="chip" hidden>مشاركة</button><button id="reciterBtn" class="chip"></button></div>
   <div class="ctl">
     <button class="ib" id="pPrev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><i>السابقة</i></button>
     <button class="ib sm" id="aPrev" aria-label="الآية السابقة"><svg viewBox="0 0 24 24"><path d="M19 5v14M17 12L7 5v14z" class="f"/></svg></button>
@@ -41,6 +41,14 @@
   <div class="go"><input id="q" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off"><input id="pg" type="number" min="1" max="604" inputmode="numeric" placeholder="صفحة"><button id="goBtn" class="chip on">اذهب</button></div>
   <div id="list" class="list"></div>
 </aside>
+<section class="sheet" id="share" hidden>
+  <div class="sh-h"><b id="shTitle">مشاركة</b><button class="ib" data-close>✕</button></div>
+  <div class="body"><button class="btn" id="shImg">مشاركة كصورة</button><button class="btn" id="shTxt">مشاركة كنص</button><p class="hint">اضغط على أي آية أولًا لاختيارها، ثم شاركها مع رابط التطبيق المجاني.</p></div>
+</section>
+<section class="sheet" id="reciters" hidden>
+  <div class="sh-h"><b>اختر القارئ</b><button class="ib" data-close>✕</button></div>
+  <div class="body" id="recBody"></div>
+</section>
 <section class="sheet" id="settings" hidden>
   <div class="sh-h"><b>الإعدادات</b><button class="ib" data-close>✕</button></div>
   <div class="body">

@@ -11,7 +11,8 @@ Free, ad-free, non-commercial Quran app (PWA) with the Tafsir al-Muyassar and th
 - Daily wird planner (v10.2): pick a khatma goal, get today's portion, streak and progress saved on the device only; reminder notification where the browser supports it, calendar (.ics) reminder everywhere
 - Morning and evening adhkar with repetition counters, sahih only, each with its source
 - Khatm al-Quran dua section (Quranic and sahih duas only)
-- Recitation streamed from everyayah.com (Al-Minshawi, Al-Husary); no audio is stored here
+- Recitation streamed from everyayah.com (Al-Minshawi, Al-Husary first, plus Alafasy, Abdul Basit, As-Sudais, Ash-Shuraim and more); no audio is stored here
+- Share any ayah as an image or text with the app link; resumes where you stopped (v11)
 
 ## Sources and licenses
 - Quran text (verbatim, unmodified), page and juz index: Tanzil Project, CC BY 3.0: https://tanzil.net . Line breaks are fitted by the app, so they differ from the printed Madinah mushaf, and a few ayahs at page edges may fall on a different page than in print.

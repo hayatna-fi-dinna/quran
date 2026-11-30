@@ -188,3 +188,20 @@ body.mushaf .nt{padding:8px}
 .cnt{flex:1;padding:12px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:18px}
 .dks{display:block;color:var(--mut);font-size:12px;margin-top:6px;line-height:1.7}
 .prog[style*="block"]{margin:6px 0}
+
+/* v11 polish */
+#top{background:linear-gradient(180deg,var(--pri),var(--pri2))}
+#bar{border-radius:18px 18px 0 0}
+.now{flex-wrap:nowrap}
+.now #nowTxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now .chip{flex:none;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#reciterBtn{background:var(--sel);border-color:var(--selb);color:var(--pri);font-weight:700}
+:root[data-theme=dark] #reciterBtn{color:var(--selb)}
+.rc{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 12px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink);text-align:start}
+.rc.on{color:var(--pri);font-weight:700;background:var(--sel);border-radius:10px}.rc i{font-style:normal}
+.sheet .sh-h{border-bottom:1px solid var(--line)}
+.btn{box-shadow:0 2px 6px #0002}
+.now{flex-wrap:wrap;row-gap:6px}
+.now #nowTxt{flex:1 1 100%;font-weight:700;color:var(--ink);text-align:center}
+.now .chip{flex:1 1 0;text-align:center}
+#reciterBtn{flex:2 1 0}
