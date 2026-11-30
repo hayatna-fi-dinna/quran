@@ -169,7 +169,7 @@ function renderM(){
   if(!lay){S.mode='cards';render();toast('تعذر عرض المصحف لهذه الصفحة، تم التحويل إلى البطاقات');S.mode='mushaf';return}
   let h='';
   for(const r of lay){
-    if(r.h)h+=`<div class="ml mh"><span class="hd">سورة ${surahOf(r.h).a}</span></div>`;
+    if(r.h)h+=`<div class="ml mh">${bannerHTML(r.h)}</div>`;
     else if(r.b)h+=`<div class="ml mb" data-bis="${r.b}"><span>${META.bis}</span></div>`;
     else{
       h+=`<div class="ml g${r.short?' ctr':''}">`;
@@ -215,6 +215,8 @@ function grp(a){
 }
 function rng(g){const f=g[0],l=g[g.length-1];return g.length===1?`آية ${ad(f.n)}`:`الآيات ${ad(f.n)}–${ad(l.n)}`}
 function tfGroup(g){return g.map(x=>`<span class="gn">${ad(x.n)}</span>${esc(x.f)}`).join(' ')}
+function bannerHTML(s){const x=surahOf(s),pl=x.k?'مكية':'مدنية';
+  return `<span class="hd bn"><span class="bd"><span>ترتيبها <b>${ad(x.n)}</b></span><span>آياتها <b>${ad(x.c)}</b></span></span><span class="bs">سورة ${x.a}</span><span class="bd"><span><b>${pl}</b></span><span>نزولها <b>${ad(x.o)}</b></span></span></span>`}
 async function render(){
   document.body.classList.toggle('mushaf',S.mode==='mushaf');
   $('modeBtn').textContent=S.mode==='mushaf'?'بطاقات':'مصحف';
@@ -224,7 +226,7 @@ async function render(){
   for(const a of cur){
     const sr=surahOf(a.s);
     if(a.n===1){
-      h+=`<section class="surah"><h2>سورة ${sr.a}</h2><p>${sr.en} · ${sr.tr} · ${ad(sr.c)} آية · ${sr.m==='M'?'مكية':'مدنية'}</p></section>`;
+      h+=`<section class="surah"><h2>سورة ${sr.a}</h2><p>${sr.en} · ${sr.tr} · ${ad(sr.c)} آية · ${sr.k?'مكية':'مدنية'}</p></section>`;
       if(a.s!==1&&a.s!==9)h+=`<div class="bism" data-bis="${a.s}">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
     }
     const mk=S.marks.includes(a.s+':'+a.n);
@@ -401,7 +403,7 @@ async function shareImage(a){
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b4535');g.addColorStop(1,'#0f5b46');
   x.fillStyle=g;x.fillRect(0,0,W,H);
   x.strokeStyle='#d9b24c';x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
-  x.direction='rtl';x.textAlign='center';x.fillStyle='#d9b24c';x.font='56px "Amiri Quran"';x.fillText('سورة '+surahOf(a.s).a,W/2,170);
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#d9b24c';x.font='56px "Amiri Quran"';x.fillText('سورة '+surahOf(a.s).a,W/2,170);x.fillStyle='#ffffffc0';x.font='30px Tajawal';{const sx=surahOf(a.s);x.fillText((sx.k?'مكية':'مدنية')+' · ترتيبها '+ad(sx.n)+' · آياتها '+ad(sx.c)+' · نزولها '+ad(sx.o),W/2,225)}x.fillStyle='#d9b24c';
   x.fillStyle='#fffdf7';x.font=fs+'px "Amiri Quran"';
   const top=330+(H-330-230-lines.length*lh)/2;
   lines.forEach((l,i)=>x.fillText(l,W/2,top+i*lh));
