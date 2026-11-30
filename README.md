@@ -31,3 +31,5 @@ This app must not be sold or placed behind payment or ads.
 
 ## Privacy
 Anonymous visit counting with GoatCounter (no cookies, no personal data, no ads). Counted events: page visits, ayah share (image/text), reciter choice, PWA install.
+
+Version 11.7: ornate surah banner (dark mode fixed), opaque app icons, 12 reciters, share ayah as image/text, GoatCounter events (incl. APK open).

@@ -705,6 +705,7 @@ function dlICS(){
 }
 
 /* init */
+
 (async()=>{
   META=await (await fetch('meta.json')).json();
   applyPrefs();
@@ -713,6 +714,7 @@ function dlICS(){
   await go(m?+m[1]:S.page);
   if(!m&&S.last&&cur.some(x=>x.s===S.last.s&&x.n===S.last.n)){select(S.last.s,S.last.n,false);toast('تابع من حيث توقفت: '+surahOf(S.last.s).a+' آية '+ad(S.last.n),2600)}
   renderBar();armTimer();syncSW();
+  if(IS_APK)gc('event/apk-open','APK open');
   if(/[?&]wird=1/.test(location.search))openWird('w');
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
