@@ -223,3 +223,6 @@ body.mushaf .nt{padding:8px}
 .bn .bd:first-child{align-items:flex-start}.bn .bd:last-child{align-items:flex-end}
 .bn .bd b{color:var(--pri);font-family:"Amiri Quran",serif;font-weight:400;font-size:1.15em}
 :root[data-theme=dark] .bn .bs{color:var(--gold);text-shadow:none}:root[data-theme=dark] .bn .bd b{color:var(--selb)}
+.bn .bs{line-height:1;transform:translateY(-.16em)}
+.bn .bs::before,.bn .bs::after{transform:translateY(.16em)}
+.bn .bs::after{transform:translateY(.16em) scaleX(-1)}
