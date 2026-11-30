@@ -8,6 +8,7 @@ const RECITERS={mins:{n:'محمد صديق المنشاوي',d:'Minshawy_Muratta
  qat:{n:'ناصر القطامي',d:'Nasser_Alqatami_128kbps'},ayy:{n:'محمد أيوب',d:'Muhammad_Ayyoub_128kbps'},
  gam:{n:'سعد الغامدي',d:'Ghamadi_40kbps'},minm:{n:'المنشاوي (مجوَّد)',d:'Minshawy_Mujawwad_192kbps'}};
 if(!RECITERS[JSON.parse(localStorage.getItem('hfd-quran')||'{}').rec||'mins'])try{const o=JSON.parse(localStorage.getItem('hfd-quran'));o.rec='mins';localStorage.setItem('hfd-quran',JSON.stringify(o))}catch(e){}
+const gc=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
 const APPURL='https://hayatna-fi-dinna.github.io/quran/';
 /* v9: تجويد على صفحة المصحف */
 const RULES=[
@@ -326,7 +327,7 @@ document.addEventListener('touchend',e=>{
 $('play').onclick=toggle;
 $('aNext').onclick=()=>step(1);$('aPrev').onclick=()=>step(-1);
 $('pNext').onclick=()=>go(page+1);$('pPrev').onclick=()=>go(page-1);
-function setRec(k){S.rec=k;save();applyPrefs();$('sReciter').value=k;toast('القارئ: '+RECITERS[k].n);if(playing&&sel)playAyah(sel.s,sel.n,false)}
+function setRec(k){gc('event/reciter-'+k,'Reciter '+k);S.rec=k;save();applyPrefs();$('sReciter').value=k;toast('القارئ: '+RECITERS[k].n);if(playing&&sel)playAyah(sel.s,sel.n,false)}
 function recList(){$('recBody').innerHTML=Object.entries(RECITERS).map(([k,v])=>`<button class="rc${k===S.rec?' on':''}" data-k="${k}"><span>${v.n}</span><i>${k===S.rec?'✓':''}</i></button>`).join('')}
 $('reciterBtn').onclick=()=>{recList();open('reciters')};
 $('recBody').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;setRec(b.dataset.k);closeAll()};
@@ -422,8 +423,8 @@ async function shareTextAyah(a){
 }
 const curAyah=()=>sel&&AY.get(sel.s+':'+sel.n)||cur[0];
 $('shBtn').onclick=()=>{const x=curAyah();$('shTitle').textContent=`${surahOf(x.s).a} · آية ${ad(x.n)}`;open('share')};
-$('shTxt').onclick=()=>shareTextAyah(curAyah());
-$('shImg').onclick=()=>shareImage(curAyah());
+$('shTxt').onclick=()=>{gc('event/share-text','Share text');shareTextAyah(curAyah())};
+$('shImg').onclick=()=>{gc('event/share-image','Share image');shareImage(curAyah())};
 /* settings */
 $('sReciter').innerHTML=Object.entries(RECITERS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 function bind(id,key,type){const e=$(id);
@@ -459,6 +460,7 @@ $('offBtn').onclick=async()=>{
   }
   b.disabled=false;toast(ok>=604?'تم تحميل المصحف كاملًا للقراءة بدون إنترنت':'تعذر تحميل بعض الصفحات، حاول مرة أخرى',3500);
 };
+addEventListener('appinstalled',()=>gc('event/pwa-installed','PWA installed'));
 let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('installBtn').hidden=false});
 $('installBtn').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('installBtn').hidden=true}};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('iosHint').hidden=false;
@@ -715,3 +717,4 @@ function dlICS(){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 })();
+

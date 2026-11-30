@@ -28,3 +28,6 @@ This app must not be sold or placed behind payment or ads.
 ## Install
 - Web: open the Pages link of this repository and use "Add to Home Screen".
 - Android: download the APK from the Releases page.
+
+## Privacy
+Anonymous visit counting with GoatCounter (no cookies, no personal data, no ads). Counted events: page visits, ayah share (image/text), reciter choice, PWA install.
