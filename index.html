@@ -71,8 +71,9 @@
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet side" id="drawer" hidden>
   <div class="sh-h"><b>الفهرس</b><button class="ib" data-close>✕</button></div>
-  <div class="tabs" id="tabs"><button data-t="s" class="on">السور</button><button data-t="j">الأجزاء</button><button data-t="b">العلامات</button></div>
+  <div class="tabs" id="tabs"><button data-t="s" class="on">السور</button><button data-t="j">الأجزاء</button><button data-t="r">الأرباع</button><button data-t="b">العلامات</button></div>
   <div class="go"><input id="q" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off"><input id="pg" type="number" min="1" max="604" inputmode="numeric" placeholder="صفحة"><button id="goBtn" class="chip on">اذهب</button></div>
+  <div class="go"><input id="sq" placeholder="ابحث في نص المصحف كله" autocomplete="off"><button id="sBtn" class="chip on">بحث</button></div>
   <div id="list" class="list"></div>
 </aside>
 <section class="sheet" id="share" hidden>
@@ -93,6 +94,7 @@
     <label class="row"><span>تكرار الآية</span><input type="checkbox" id="sRep"></label>
     <label class="row"><span>حجم خط المصحف</span><input type="range" id="sSize" min="22" max="44" step="1"></label>
     <label class="row"><span>المظهر</span><select id="sTheme"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label>
+    <button class="btn alt" id="posBtn">الانتقال إلى آخر موضع قرأت فيه</button>
     <label class="row"><span>تجميع التفسير</span><select id="sTg"><option value="1">آية واحدة</option><option value="3">٣ آيات معًا</option><option value="5">٥ آيات معًا</option><option value="0">الصفحة كلها</option></select></label>
     <button class="btn" id="rulesBtn">أحكام التجويد وعلامات الوقف</button>
     <button class="btn" id="legendBtn">دليل ألوان التجويد</button>

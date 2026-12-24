@@ -13,9 +13,11 @@ Free, ad-free, non-commercial Quran app (PWA) with the Tafsir al-Muyassar and th
 - Khatm al-Quran dua section (Quranic and sahih duas only)
 - Recitation streamed from everyayah.com (Al-Minshawi, Al-Husary first, plus Alafasy, Abdul Basit, As-Sudais, Ash-Shuraim and more); no audio is stored here
 - Share any ayah as an image or text with the app link; resumes where you stopped (v11)
+- Printed-page look (v11.8): page frame with juz, hizb and page number, surah header band, a quarter (rub') mark ۞ at the start of every quarter, sajda marks ۩, and a gold marker on the exact ayah you stopped at
+- Navigation (v11.8): index by surah, juz or quarter, jump by page number, "continue reading" from the last place, and full-text search inside the Quran text (works offline once loaded)
 
 ## Sources and licenses
-- Quran text (verbatim, unmodified), page and juz index: Tanzil Project, CC BY 3.0: https://tanzil.net . Line breaks are fitted by the app, so they differ from the printed Madinah mushaf, and a few ayahs at page edges may fall on a different page than in print.
+- Quran text (verbatim, unmodified), page, juz, hizb and quarter index: Tanzil Project, CC BY 3.0: https://tanzil.net . Line breaks are fitted by the app, so they differ from the printed Madinah mushaf, and a few ayahs at page edges may fall on a different page than in print.
 - Mushaf font: Amiri Quran, SIL OFL 1.1: https://fonts.google.com/specimen/Amiri+Quran
 - Translation and tafsir (Muyassar, English Sahih International): Tanzil translations (non-commercial, with credit): https://tanzil.net/trans/
 - Tajweed marking data: alquran.cloud: https://alquran.cloud
@@ -31,5 +33,7 @@ This app must not be sold or placed behind payment or ads.
 
 ## Privacy
 Anonymous visit counting with GoatCounter (no cookies, no personal data, no ads). Counted events: page visits, ayah share (image/text), reciter choice, PWA install.
+
+Version 11.8: printed-mushaf page (frame, juz/hizb/page strip, quarter ۞ and sajda ۩ marks), a saved reading position shown on the page with a "continue reading" bar, quarter index, full-text search, smoother page turns.
 
 Version 11.7: ornate surah banner (dark mode fixed), opaque app icons, 12 reciters, share ayah as image/text, GoatCounter events (incl. APK open).
