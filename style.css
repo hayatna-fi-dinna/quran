@@ -284,3 +284,47 @@ body.mushaf .nt{display:none}
 
 .it .a{line-height:1.5}
 .it small{margin-top:1px}
+
+/* v11.8c: الآية المختارة/قيد التشغيل بدون صناديق حول الكلمات (مصحف) */
+.ml.g .mw.sel{background:none!important;box-shadow:none!important;border-radius:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:#2f6b52}
+:root[data-theme=dark] .ml.g .mw.sel{text-decoration-color:#7fd0a8}
+.ml.g .mw.me.sel{background:transparent!important}
+
+/* ===== v11.8d: الصلاة — المواقيت والقبلة والتنبيه ===== */
+.prayer-card{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:11px 12px;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(135deg,#b78a2c1f,#b78a2c08);margin:4px 0 12px;box-shadow:0 1px 4px #0001}
+.prayer-card svg{width:24px;height:24px;color:var(--gold);flex:none}
+.pc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pc-t b{font-size:15px;color:var(--ink);font-weight:700}
+.pc-t small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-go{color:var(--mut);font-size:18px;flex:none}
+.sheet#prayer{max-height:92vh;min-height:52vh}
+.prow{display:flex;gap:8px;align-items:center;margin:8px 0 10px}
+.prow select{flex:1;min-width:0;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pnext{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#b78a2c26,#b78a2c0a);border:1px solid var(--gold);margin-bottom:12px}
+.pnext small{grid-column:1/-1;color:var(--mut);font-size:12px}
+.pnext b{grid-column:1;font-size:19px;color:var(--pri);font-weight:700}
+.pnext span{grid-column:1;font-size:13px;color:var(--ink)}
+.pnext i{grid-column:2;grid-row:2/4;align-self:center;font-style:normal;font:700 20px Tajawal,sans-serif;color:var(--pri);white-space:nowrap}
+.plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.pi{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.pi:last-child{border-bottom:0}
+.pi.on{background:var(--sel);font-weight:700}
+.pi b{font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
+.pstat{padding:12px 2px 4px;font-size:14px;color:var(--ink);line-height:1.7}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px}
+.qdial{position:relative;width:216px;height:216px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 45%,var(--card) 58%,var(--bg));box-shadow:inset 0 0 0 7px #b78a2c12,0 3px 12px #0001}
+.qrose{position:absolute;inset:0;transition:transform .16s linear;will-change:transform}
+.qc{position:absolute;font:700 12px Tajawal,sans-serif;color:var(--mut)}
+.qc.n{top:7px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:14px}
+.qc.s{bottom:7px;left:50%;transform:translateX(-50%)}
+.qc.e{right:9px;top:50%;transform:translateY(-50%)}
+.qc.w{left:9px;top:50%;transform:translateY(-50%)}
+.qneed{position:absolute;inset:0;display:block;transition:transform .16s linear}
+.qneed::before{content:"";position:absolute;left:50%;top:14px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:18px solid var(--gold);transform:translateX(-50%)}
+.qneed::after{content:"";position:absolute;left:50%;top:32px;width:4px;height:76px;background:linear-gradient(var(--gold),#b78a2c00);transform:translateX(-50%);border-radius:2px}
+.qinfo{display:flex;flex-direction:column;align-items:center;gap:3px}
+.qinfo b{font:700 26px Tajawal,sans-serif;color:var(--pri)}
+.qinfo small{font-size:12.5px;color:var(--mut)}
+.qstat{text-align:center;font-size:13px;color:var(--ink);padding:6px 4px 10px;line-height:1.6}
+:root[data-theme=dark] .prayer-card{background:linear-gradient(135deg,#b78a2c33,#b78a2c0d)}
+:root[data-theme=dark] .pnext{background:linear-gradient(135deg,#b78a2c33,#b78a2c0f)}

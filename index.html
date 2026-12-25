@@ -58,7 +58,7 @@
 <button id="wbar" hidden></button>
 <main id="view" tabindex="-1"><div class="loading">جارٍ التحميل…</div></main>
 <footer id="bar">
-  <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير</button><button id="shBtn" class="chip" hidden>مشاركة</button><button id="reciterBtn" class="chip"></button></div>
+  <div class="now" id="now"><span id="nowTxt">اضغط على أي آية لتشغيلها</span><button id="tfBtn" class="chip" hidden>تفسير</button><button id="shBtn" class="chip" hidden>مشاركة</button><button id="cpBtn" class="chip" hidden>نسخ</button><button id="reciterBtn" class="chip"></button></div>
   <div class="ctl">
     <button class="ib" id="pPrev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><i>السابقة</i></button>
     <button class="ib sm" id="aPrev" aria-label="الآية السابقة"><svg viewBox="0 0 24 24"><path d="M19 5v14M17 12L7 5v14z" class="f"/></svg></button>
@@ -87,6 +87,7 @@
 <section class="sheet" id="settings" hidden>
   <div class="sh-h"><b>الإعدادات</b><button class="ib" data-close>✕</button></div>
   <div class="body">
+    <button class="prayer-card" id="prayerBtn" aria-label="مواقيت الصلاة والقبلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.6 2.2 4 4.3 4 6.4 0 1.4-.7 2.4-1.6 3.1h3.2c1.3 0 2.4 1.1 2.4 2.4V21H4v-6.1c0-1.3 1.1-2.4 2.4-2.4h3.2C8.7 11.8 8 10.8 8 9.4 8 7.3 9.4 5.2 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.6"/></svg><span class="pc-t"><b>مواقيت الصلاة والقبلة</b><small id="prayerMini">…</small></span><span class="pc-go">›</span></button>
     <label class="row"><span>القارئ</span><select id="sReciter"></select></label>
     <label class="row"><span>ألوان أحكام التجويد</span><input type="checkbox" id="sTj"></label>
     <label class="row"><span>الترجمة الإنجليزية</span><input type="checkbox" id="sEn"></label>
@@ -108,6 +109,12 @@
     <p class="brand" style="margin-bottom:2px">القرآن الكريم كاملا بالتفسير الميسر ومترجم للإنجليزية يعمل بدون نت (ما عدا التلاوة)</p><p class="brand">حياتنا في ديننا</p>
   </div>
 </section>
+<section class="sheet" id="prayer" hidden>
+  <div class="sh-h"><b>الصلاة</b><button class="ib" data-close>✕</button></div>
+  <div class="tabs" id="ptabs"><button data-t="t" class="on">المواقيت</button><button data-t="q">القبلة</button><button data-t="n">التنبيه</button></div>
+  <div class="body" id="pbody"></div>
+</section>
+
 <section class="sheet" id="wird" hidden>
   <div class="sh-h"><b>الورد والأذكار</b><button class="ib" data-close>✕</button></div>
   <div class="tabs" id="wtabs"><button data-t="w" class="on">الورد</button><button data-t="m">الصباح</button><button data-t="e">المساء</button><button data-t="d">دعاء الختم</button></div>
